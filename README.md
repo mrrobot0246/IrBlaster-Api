@@ -1,7 +1,7 @@
 # IrBlaster-Api
 An API powered by FASTAPI and Python that functions as a live database for ESP32 IR blasters with both network and local (SD card) saving and reading functions using a serial monitor. Also, it has the most important IR NEC codes for the [Synetech Elite Taurus](https://synetechworld.com/en/pantallas-interactivas-educacion/taurus) interactive screen. 
 
-### Libraries
+## Libraries
 #### Python 
 + fastapi
 + uvicorn
@@ -13,8 +13,8 @@ An API powered by FASTAPI and Python that functions as a live database for ESP32
 + ArduinoJson (by Benoit Blanchon)
   
 ### Features
-+ Read and decode IR remote signals (VS1838B receiver)
-+ Store codes either locally (SD card) or over the network (FastAPI + persistent file storage)
++ Read and decode IR remote signals with VS1838B receiver
++ Store codes either locally on a SD card or over the network with FastAPI + persistent file storage
 + Replay stored codes individually or by category, over serial commands
 + Multi-protocol support: NEC, Sony, Samsung, RC5, RC6, LG.
 + Duplicate code detection -- won't save the same code twice
@@ -22,13 +22,13 @@ An API powered by FASTAPI and Python that functions as a live database for ESP32
 + API secured with an API Key, rate-limited against abuse
 + Input validation on protocol and hex format
 
-## Hardware
+# Hardware
 + ESP32 WROOM (Recommended 38-pin version)
 + VS1838B IR receiver.
 + Ir Blaster Circuit
 + SD card module.
 
-## Wiring (For ESP32 WROOM 38-PIN)
+### Wiring (For ESP32 WROOM 38-PIN)
 
 ### VS1838B
 | VS1838B | ESP32   |
@@ -72,7 +72,7 @@ An API powered by FASTAPI and Python that functions as a live database for ESP32
 <img src="./photos/Esp32.jpeg" width="300">
 <img src="./photos/IR.jpeg" width="300">
 
-This is my setup as this is pretty easy to put everything together on a breadboard. I used a tft screen to get the Sd module setup.
+An example of the setup is this. As the main parts are the SD, IR LEDs and the IR receiver, it is easy to put it all toghether on a breadboard.
 
 ## Setup
 ### API (Python)
@@ -82,7 +82,7 @@ cd IrBlaster-Api
 pip install -r requirements.txt   # fastapi, uvicorn, slowapi
 uvicorn app:app --host 0.0.0.0 --port 8000
 ````
-On first run, a new API key is generated automatically and printed to the console — copy it into the ESP32's config.h.
+On first run, a new API key is generated automatically and printed to the terminal — copy it into the ESP32's config.h.
 
 ### ESP32 (PlatformIO)
 1. Copy config.h.example to config.h
@@ -114,4 +114,4 @@ Here are examples of both server-side and local-side IR code files. The local IR
 
 
 # Source
-Seed codes for [ircodes.txt](ircodes.txt) and [ircodes_local.txt](ircodes_local.txt) were sourced from the irdb project, a crowd-sourced, open database of real IR remote codes.
+IR codes for [ircodes.txt](ircodes.txt) and [ircodes_local.txt](ircodes_local.txt) were taken from the irdb project, a open database of real IR remote codes.
